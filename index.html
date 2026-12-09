@@ -1,107 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quay về trang chủ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhận điểm thưởng</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #101827, #1e3a8a);
-      color: white;
-      padding: 20px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080d1b;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
 
-    .container {
-      width: 100%;
-      max-width: 400px;
-      padding: 35px 25px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    }
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  text-align: center;
+  background: #141d35;
+  border: 1px solid #293650;
+  border-radius: 22px;
+}
 
-    .icon {
-      font-size: 65px;
-      margin-bottom: 20px;
-    }
+.logo {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
 
-    h1 {
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
+h1 {
+  font-size: 24px;
+  margin: 0 0 15px;
+}
 
-    p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #cbd5e1;
-      margin-bottom: 30px;
-    }
+p {
+  color: #9daac7;
+  line-height: 1.6;
+}
 
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
-      transition: 0.2s;
-    }
+.reward {
+  margin: 25px 0;
+  padding: 20px;
+  background: #0b1326;
+  border-radius: 15px;
+}
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+.reward strong {
+  display: block;
+  font-size: 36px;
+  color: #42dfa1;
+}
 
-    .footer {
-      margin-top: 25px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-  </style>
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #8065ff, #387dff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 20px;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <div class="icon">🏠</div>
+<div class="card">
+  <div class="logo">🎁</div>
 
-    <h1>Quay về trang chủ</h1>
+  <h1>Hoàn thành nhiệm vụ!</h1>
 
-    <p>
-      Bạn đã hoàn thành nhiệm vụ.
-      Bấm vào nút bên dưới để quay lại
-      Kho Mã Thưởng.
-    </p>
+  <p>
+    Bạn đã quay về trang nhận thưởng.
+    Bấm nút bên dưới để trở lại Kho Mã Thưởng.
+  </p>
 
-    <a
-      class="btn"
-      href="https://baoquoc264211-ship-it.github.io/link-ngon/"
-    >
-      QUAY VỀ TRANG CHỦ
-    </a>
-
-    <div class="footer">
-      Kho Mã Thưởng © 2026
-    </div>
+  <div class="reward">
+    <strong>+70</strong>
+    <span>Điểm thưởng</span>
   </div>
+
+  <button id="returnBtn">
+    Quay về trang chủ nhận điểm
+  </button>
+
+  <p class="note">
+    Nếu chưa đăng nhập, hãy đăng nhập lại bằng tài khoản đã thực hiện nhiệm vụ.
+  </p>
+</div>
+
+<script>
+const MAIN_URL =
+  "https://baoquoc264211-ship-it.github.io/link-ngon/";
+
+document.getElementById("returnBtn").addEventListener("click", function() {
+  this.disabled = true;
+  this.textContent = "Đang quay về trang chủ...";
+
+  window.location.href = MAIN_URL + "?reward=1";
+});
+</script>
 
 </body>
 </html>
