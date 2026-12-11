@@ -5,68 +5,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhận điểm thưởng</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
-margin:0;min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:20px;background:#080d1b;
-color:white;font-family:Arial,sans-serif
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:#080d1b;
+color:white;
+font-family:Arial,sans-serif
 }
+
 .card{
-width:100%;max-width:420px;padding:30px 22px;
-text-align:center;background:#141d35;
-border:1px solid #293650;border-radius:22px
+width:100%;
+max-width:420px;
+padding:30px 22px;
+text-align:center;
+background:#141d35;
+border:1px solid #293650;
+border-radius:22px
 }
+
 .logo{font-size:55px}
+
 h1{font-size:25px}
-p{color:#9daac7;line-height:1.6}
-.reward{margin:25px 0;padding:20px;background:#0b1326;border-radius:15px}
-.reward strong{display:block;font-size:40px;color:#42dfa1}
-button{
-width:100%;padding:16px;border:0;border-radius:12px;
-background:linear-gradient(110deg,#8065ff,#387dff);
-color:white;font-size:16px;font-weight:bold
+
+p{
+color:#9daac7;
+line-height:1.6
 }
-#status{color:#ff8797;font-size:13px}
+
+.reward{
+margin:25px 0;
+padding:20px;
+background:#0b1326;
+border-radius:15px
+}
+
+.reward strong{
+display:block;
+font-size:40px;
+color:#42dfa1
+}
+
+button{
+width:100%;
+padding:16px;
+border:0;
+border-radius:12px;
+background:linear-gradient(110deg,#8065ff,#387dff);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer
+}
+
+button:disabled{opacity:.6}
+
+#status{
+color:#ff8797;
+font-size:13px
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
+
 <div class="logo">🎁</div>
+
 <h1>Hoàn thành nhiệm vụ!</h1>
+
 <p>Bấm nút bên dưới để quay về Kho Mã Thưởng.</p>
+
 <div class="reward">
-<strong>+70</strong>
+<strong>+50</strong>
 Điểm thưởng
 </div>
-<button id="returnBtn">Quay về trang chủ nhận điểm</button>
+
+<button id="returnBtn">
+Quay về trang chủ nhận điểm
+</button>
+
 <p id="status"></p>
+
 </div>
 
 <script>
-const MAIN_URL="https://baoquoc264211-ship-it.github.io/link-ngon/";
+const MAIN_URL="https://kho-m-th-ng.ai.studio/";
 const KEY="reward_demo_pending_link_user_v1";
 
 document.getElementById("returnBtn").onclick=function(){
-  try {
-    const pending=JSON.parse(localStorage.getItem(KEY)||"null");
 
-    if(!pending || !pending.taskId){
-      document.getElementById("status").textContent=
-      "Không tìm thấy nhiệm vụ. Hãy quay lại trang chủ và bắt đầu vượt link.";
-      return;
-    }
+try{
 
-    this.disabled=true;
-    this.textContent="Đang quay về...";
+const pending=JSON.parse(
+localStorage.getItem(KEY)||"null"
+);
 
-    window.location.href=MAIN_URL+
-      "?reward=1&task="+encodeURIComponent(pending.taskId);
-  } catch(e) {
-    document.getElementById("status").textContent=
-    "Không đọc được thông tin nhiệm vụ.";
-  }
+if(!pending || !pending.taskId){
+
+document.getElementById("status").textContent=
+"Không tìm thấy nhiệm vụ. Hãy quay lại trang chủ và bắt đầu vượt link.";
+
+return;
+}
+
+this.disabled=true;
+this.textContent="Đang quay về...";
+
+window.location.href=MAIN_URL+
+"?reward=1&task="+
+encodeURIComponent(pending.taskId);
+
+}catch(e){
+
+document.getElementById("status").textContent=
+"Không đọc được thông tin nhiệm vụ.";
+
+}
+
 };
 </script>
+
 </body>
 </html>
